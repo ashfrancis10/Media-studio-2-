@@ -48,13 +48,17 @@ export function normalizeCopy(input: unknown): SiteCopy {
 }
 
 export const fetchPublishedCopy = createServerFn({ method: "GET" }).handler(async () => {
-  const { getSql } = await import("@/lib/db");
-  const sql = await getSql();
-  const rows = await sql<{ body: unknown }>`select body from site_copy where id = 1`;
-  const body = rows[0]?.body;
-  if (body == null) return null;
-  const parsed = typeof body === "string" ? JSON.parse(body) : body;
-  return normalizeCopy(parsed);
+  try {
+    const { getSql } = await import("@/lib/db");
+    const sql = await getSql();
+    const rows = await sql<{ body: unknown }>`select body from site_copy where id = 1`;
+    const body = rows[0]?.body;
+    if (body == null) return null;
+    const parsed = typeof body === "string" ? JSON.parse(body) : body;
+    return normalizeCopy(parsed);
+  } catch {
+    return null;
+  }
 });
 
 export const publishSiteCopy = createServerFn({ method: "POST" })

@@ -1,5 +1,6 @@
 import { readdirSync, copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -162,7 +163,9 @@ function authPopupPlugin(): Plugin {
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
-export default defineConfig(({ command, isPreview }) => ({
+export default defineConfig(({ command, isPreview }) => {
+  const cloudflare = process.env.WORKERS_CI === "1";
+  return {
   server: {
     host: "0.0.0.0",
     port: 8080,
@@ -173,7 +176,16 @@ export default defineConfig(({ command, isPreview }) => ({
     port: 8081,
     strictPort: true,
   },
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    tsconfigPaths: true,
+    ...(cloudflare
+      ? {
+          alias: {
+            "@electric-sql/pglite": fileURLToPath(new URL("./src/lib/pglite-stub.mjs", import.meta.url)),
+          },
+        }
+      : {}),
+  },
   plugins: [
     pgliteBootstrapPlugin(),
     // Before tanstackStart so /auth/popup never falls through to the SPA.
@@ -187,15 +199,25 @@ export default defineConfig(({ command, isPreview }) => ({
     ...(command === "build" || isPreview
       ? [
           nitro({
-            preset: "vercel",
+            preset: cloudflare ? "cloudflare_module" : "vercel",
+            compatibilityDate: "2025-04-01",
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            ...(cloudflare
+              ? {
+                  cloudflare: { deployConfig: true, nodeCompat: true },
+                  alias: {
+                    "@electric-sql/pglite": fileURLToPath(new URL("./src/lib/pglite-stub.mjs", import.meta.url)),
+                  },
+                }
+              : {}),
           }),
           pgliteAssetPlugin(),
         ]
       : []),
     viteReact(),
   ],
-}));
+  };
+});
