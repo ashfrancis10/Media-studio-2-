@@ -200,7 +200,7 @@ export default defineConfig(({ command, isPreview }) => {
       ? [
           nitro({
             preset: cloudflare ? "cloudflare_module" : "vercel",
-            compatibilityDate: "2025-04-01",
+            compatibilityDate: "2025-09-01",
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
