@@ -1,5 +1,5 @@
 {
-  "name": "media-studio-2",
+  "name": "media-studio-3",
   "main": ".output/server/index.mjs",
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat", "enable_nodejs_fs_module"],
