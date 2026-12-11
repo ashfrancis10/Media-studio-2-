@@ -114,7 +114,11 @@ function Home() {
                 <article key={feature.n} className="feature-item">
                   <p className="font-mono text-xs tracking-widest text-sea">{feature.n}</p>
                   <strong>{feature.title}</strong>
-                  <p className="mt-2 text-sm text-mist">{feature.body}</p>
+                  <div className="mt-2 space-y-2 text-sm leading-relaxed text-mist">
+                    {feature.body.split(/\n\s*\n/).map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
                 </article>
               ))}
             </div>
