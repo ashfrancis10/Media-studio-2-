@@ -1,15 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { EditLock } from "@/components/edit-lock";
 import { defaultCopy, loadCopy, resetCopy, saveCopy, type SiteCopy } from "@/lib/copy";
 import { EDIT_PASSWORD, editUnlocked } from "@/lib/edit-gate";
-import { clearPublishedCopy, publishSiteCopy } from "@/lib/published-copy";
+import { clearPublishedCopy, fetchPublishedCopy, publishSiteCopy } from "@/lib/published-copy";
 
 export const Route = createFileRoute("/edit")({ component: EditCopy });
 
 function EditCopy() {
+  const router = useRouter();
   const [draft, setDraft] = useState<SiteCopy>(defaultCopy);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -17,7 +18,9 @@ function EditCopy() {
 
   useEffect(() => {
     setOpen(editUnlocked());
-    setDraft(loadCopy());
+    void fetchPublishedCopy()
+      .then((published) => setDraft(published ?? loadCopy()))
+      .catch(() => setDraft(loadCopy()));
   }, []);
 
   if (!open) {
@@ -40,6 +43,7 @@ function EditCopy() {
     try {
       await publishSiteCopy({ data: { password: EDIT_PASSWORD, copy: draft } });
       saveCopy(draft);
+      await router.invalidate();
       setSaved(true);
     } catch {
       setError("Could not publish. Try again.");

@@ -7,13 +7,17 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { films, HANDLE, INSTAGRAM, offers, projects } from "@/lib/films";
 import { useSiteCopy } from "@/lib/copy";
+import { fetchPublishedCopy } from "@/lib/published-copy";
 
 export const Route = createFileRoute("/")({
+  loader: () => fetchPublishedCopy(),
   component: Home,
 });
 
 function Home() {
-  const copy = useSiteCopy();
+  const published = Route.useLoaderData();
+  const local = useSiteCopy();
+  const copy = published ?? local;
   const opening = films[0];
   const [muted, setMuted] = useState(true);
   const [reduceMotion, setReduceMotion] = useState(false);

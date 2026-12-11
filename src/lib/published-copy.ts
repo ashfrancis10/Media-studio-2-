@@ -3,7 +3,7 @@ import { defaultCopy, type SiteCopy } from "@/lib/copy";
 import { EDIT_PASSWORD } from "@/lib/edit-gate";
 
 function text(value: unknown, fallback: string) {
-  return typeof value === "string" ? value.slice(0, 2000) : fallback;
+  return typeof value === "string" ? value.slice(0, 8000) : fallback;
 }
 
 export function normalizeCopy(input: unknown): SiteCopy {
@@ -73,20 +73,35 @@ export const publishSiteCopy = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     if (data.password !== EDIT_PASSWORD) throw new Error("Wrong password");
     const copy = normalizeCopy(data.copy);
-    const { saveCopyFile } = await import("@/lib/save-copy-file.server");
-    await saveCopyFile(copy);
+    let stored = false;
+    try {
+      const { saveCopyFile } = await import("@/lib/save-copy-file.server");
+      await saveCopyFile(copy);
+      stored = true;
+    } catch {
+      // The published site cannot write project files. The database still can.
+    }
     try {
       const { getSql } = await import("@/lib/db");
       const sql = await getSql();
+      await sql`
+        create table if not exists site_copy (
+          id int primary key,
+          body jsonb not null,
+          updated_at timestamptz not null default now()
+        )
+      `;
       const body = JSON.stringify(copy);
       await sql`
         insert into site_copy (id, body, updated_at)
         values (1, ${body}::jsonb, now())
         on conflict (id) do update set body = excluded.body, updated_at = now()
       `;
+      stored = true;
     } catch {
-      // The file is the published copy. A database is optional.
+      // Preview can publish with the file alone.
     }
+    if (!stored) throw new Error("Could not publish");
     return { ok: true as const };
   });
 
