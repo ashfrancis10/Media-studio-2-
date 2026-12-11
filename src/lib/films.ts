@@ -42,12 +42,12 @@ export const offers = [
   {
     title: "Reels",
     body: "Short films made to be posted, not stored.",
-    poster: "/tiles/reels.jpg",
+    poster: "/tiles/reels.jpg?v=4",
   },
   {
     title: "Management",
     body: "Calendar, captions, and replies after the shoot day.",
-    poster: "/tiles/management.jpg",
+    poster: "/tiles/management.jpg?v=2",
   },
   {
     title: "Direction",
@@ -60,7 +60,6 @@ export const features = [
   { n: "01", title: "Shoot day", body: "Placeholder. A morning on site, filmed for the feed." },
   { n: "02", title: "Cut & caption", body: "Placeholder. The edit, the line, and the post that goes with it." },
   { n: "03", title: "Monthly plan", body: "Placeholder. What goes out, and what stays off the grid." },
-  { n: "04", title: "On the ground", body: "Placeholder. Coverage for a place, a business, or an event." },
 ] as const;
 
 export const projects = [

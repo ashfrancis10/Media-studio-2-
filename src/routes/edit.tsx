@@ -46,7 +46,7 @@ function EditCopy() {
       await router.invalidate();
       setSaved(true);
     } catch {
-      setError("Could not publish. Try again.");
+      setError("Could not save. Try again.");
     }
   }
 
@@ -133,7 +133,7 @@ function EditCopy() {
 
         <div className="flex flex-wrap items-center gap-3">
           <button type="submit" className="inline-flex min-h-11 items-center bg-ink px-5 font-mono text-xs tracking-widest text-sand uppercase">
-            Publish
+            Save
           </button>
           <button type="button" onClick={onReset} className="inline-flex min-h-11 items-center px-3 text-sm">
             Reset to original
@@ -144,7 +144,7 @@ function EditCopy() {
         </div>
         {saved ? (
           <p role="status" className="text-sm">
-            Published. These words are saved on the site.
+            Saved.
           </p>
         ) : null}
         {error ? (
