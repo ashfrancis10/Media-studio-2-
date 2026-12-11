@@ -1,39 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { HANDLE, INSTAGRAM } from "@/lib/films";
-import { loadNotes, saveNote, type Note } from "@/lib/notes";
+import { INSTAGRAM } from "@/lib/films";
 
 export const Route = createFileRoute("/enquire")({ component: Enquire });
 
+const STUDIO_EMAIL = "samantha.jane.paine@gmail.com";
 const kinds = ["Reels", "Social management", "Stills", "A place or event"];
 
 function Enquire() {
-  const [notes, setNotes] = useState<Note[]>([]);
-  const [latest, setLatest] = useState<Note | null>(null);
   const [name, setName] = useState("");
   const [business, setBusiness] = useState("");
   const [kind, setKind] = useState(kinds[0]);
   const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  useEffect(() => {
-    setNotes(loadNotes());
-  }, []);
-
-  function onSubmit(event: FormEvent) {
+  async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    const note = saveNote({
+    setStatus("sending");
+    const details = {
       name: name.trim(),
       business: business.trim(),
       kind,
       message: message.trim(),
-    });
-    setLatest(note);
-    setNotes(loadNotes());
-    setName("");
-    setBusiness("");
-    setMessage("");
+    };
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${STUDIO_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: details.name,
+          business: details.business,
+          need: details.kind,
+          message: details.message,
+          _subject: `Enquiry from ${details.name} — ${details.business}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      if (!response.ok) throw new Error("Could not send");
+      setStatus("sent");
+      setName("");
+      setBusiness("");
+      setMessage("");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -43,12 +56,9 @@ function Enquire() {
         <div className="md:col-span-5">
           <p className="kicker justify-start">Enquire</p>
           <h1 className="mt-4 text-[clamp(2.4rem,6vw,4.2rem)] leading-none">What should we post, or film?</h1>
-          <p className="mt-5 text-kelp">
-            A note stays on this device. For a reply, message {HANDLE} on Instagram — that is where the
-            studio actually is.
-          </p>
+          <p className="mt-5 text-kelp">Send a note and it goes straight to the studio.</p>
           <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm">
-            Open Instagram
+            Or message on Instagram
           </a>
         </div>
         <form onSubmit={onSubmit} className="md:col-span-7">
@@ -107,28 +117,23 @@ function Enquire() {
                 className="border border-line bg-foam px-3 py-3 text-base text-ink"
               />
             </label>
-            <button type="submit" className="inline-flex min-h-11 items-center justify-center bg-sea px-5 text-sm text-sand">
-              Keep this note
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="inline-flex min-h-11 items-center justify-center bg-sea px-5 text-sm text-sand disabled:opacity-60"
+            >
+              {status === "sending" ? "Sending" : "Send"}
             </button>
           </div>
-          {latest ? (
+          {status === "sent" ? (
             <p className="mt-6 border border-line bg-foam px-4 py-4 text-sm" role="status">
-              Saved as <span className="tabular-nums">{latest.id}</span>. It lives in this browser only.
-              Message {HANDLE} if you want the studio to see it.
+              Sent.
             </p>
           ) : null}
-          {notes.length > 0 ? (
-            <ul className="mt-8 border-t border-line">
-              {notes.map((note) => (
-                <li key={note.id} className="border-b border-line py-4">
-                  <p className="text-xs tabular-nums text-mist">
-                    {note.id} · {note.kind}
-                  </p>
-                  <p className="mt-1 font-display text-xl">{note.business}</p>
-                  <p className="mt-1 text-sm text-kelp">{note.message}</p>
-                </li>
-              ))}
-            </ul>
+          {status === "error" ? (
+            <p className="mt-6 border border-line bg-foam px-4 py-4 text-sm" role="status">
+              That didn’t send. Try again, or message on Instagram.
+            </p>
           ) : null}
         </form>
       </div>
