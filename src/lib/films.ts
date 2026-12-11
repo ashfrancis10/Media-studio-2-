@@ -52,7 +52,7 @@ export const offers = [
   {
     title: "Direction",
     body: "What to say, and what the feed should stop doing.",
-    poster: "/tiles/direction.jpg?v=3",
+    poster: "/tiles/direction.jpg?v=8",
   },
 ] as const;
 
@@ -83,6 +83,20 @@ export const projects = [
     tags: "Reel · Salon",
     src: "/films/project-salon.mp4?v=1",
     poster: "/films/project-salon.jpg?v=1",
+  },
+  {
+    id: "lost-kitchen",
+    name: "The Lost Kitchen",
+    tags: "Reel · Restaurant",
+    src: "/films/project-lost-kitchen.mp4?v=1",
+    poster: "/films/project-lost-kitchen.jpg?v=1",
+  },
+  {
+    id: "ebrington",
+    name: "Ebrington Arms",
+    tags: "Reel · Pub",
+    src: "/films/project-ebrington.mp4?v=1",
+    poster: "/films/project-ebrington.jpg?v=1",
   },
 ] as const;
 
@@ -138,12 +152,20 @@ export const reels = [
     poster: "/films/project-salon.jpg?v=1",
   },
   {
-    id: "events",
-    title: "The gathering",
-    tags: "Event",
-    line: "The hour before guests arrive.",
-    src: "/films/events.mp4",
-    poster: "/films/events.jpg",
+    id: "lost-kitchen",
+    title: "The Lost Kitchen",
+    tags: "Restaurant",
+    line: "The garden, the table, and the room.",
+    src: "/films/project-lost-kitchen.mp4?v=1",
+    poster: "/films/project-lost-kitchen.jpg?v=1",
+  },
+  {
+    id: "ebrington",
+    title: "Ebrington Arms",
+    tags: "Pub",
+    line: "The sign, the table, and the fire.",
+    src: "/films/project-ebrington.mp4?v=1",
+    poster: "/films/project-ebrington.jpg?v=1",
   },
 ] as const;
 

@@ -19,7 +19,7 @@ function Home() {
   const local = useSiteCopy();
   const copy = published ?? local;
   const opening = films[0];
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [projectId, setProjectId] = useState<string | null>(null);
   const [projectMuted, setProjectMuted] = useState(true);

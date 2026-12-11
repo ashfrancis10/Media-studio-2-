@@ -4,7 +4,7 @@
   "introTitle": "Content creation & social media management for businesses, places and everything in between.",
   "introBody": "I create natural, considered content that showcases what makes your business unique. Whether you’re looking for a one-off content session or ongoing social media support, everything is tailored to your business, helping you build a consistent online presence and connect with your audience.",
   "servicesNote": "Reels, photography, social management and direction. Built to be posted.",
-  "projectsNote": "The Blue Ball Inn, Boringdon, and a salon on the chair.",
+  "projectsNote": "The Blue Ball Inn, Boringdon, The Lost Kitchen, Ebrington Arms, and a salon on the chair.",
   "filmsNote": "Play one in the frame above. Three shapes of the work.",
   "closeKicker": "Your business is doing well. So why should you bother with social media?",
   "closeLine": "Even John Lewis, they aren’t exactly struggling to get people through the doors, are they? The point is, good businesses don’t stop showing people what makes them special just because they’re already doing well.\n\nSocial media is about so much more than posting a picture. It’s about giving people a feel for your business before they even step inside.\n\nShow them the people they’ll meet, the skills behind the service, the team that makes it happen, the surroundings, the atmosphere and all the little details that make your business what it is.\n\nBecause people aren’t just choosing a product or a service. They’re choosing an experience, and they want to know what to expect.",
@@ -51,7 +51,7 @@
   "offers": [
     {
       "title": "Reels",
-      "body": "Short films made to be posted, not stored."
+      "body": "Short films made to be posted."
     },
     {
       "title": "Management",
@@ -74,6 +74,14 @@
     {
       "name": "Love is in the hair",
       "tags": "Reel · Salon"
+    },
+    {
+      "name": "The Lost Kitchen",
+      "tags": "Reel · Restaurant"
+    },
+    {
+      "name": "Ebrington Arms",
+      "tags": "Reel · Pub"
     }
   ],
   "stories": [
