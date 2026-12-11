@@ -9,6 +9,8 @@ function text(value: unknown, fallback: string) {
 export function normalizeCopy(input: unknown): SiteCopy {
   const saved = (input && typeof input === "object" ? input : {}) as Partial<SiteCopy>;
   return {
+    heroLine1: text(saved.heroLine1, defaultCopy.heroLine1),
+    heroLine2: text(saved.heroLine2, defaultCopy.heroLine2),
     introTitle: text(saved.introTitle, defaultCopy.introTitle),
     introBody: text(saved.introBody, defaultCopy.introBody),
     servicesNote: text(saved.servicesNote, defaultCopy.servicesNote),
@@ -71,14 +73,20 @@ export const publishSiteCopy = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     if (data.password !== EDIT_PASSWORD) throw new Error("Wrong password");
     const copy = normalizeCopy(data.copy);
-    const { getSql } = await import("@/lib/db");
-    const sql = await getSql();
-    const body = JSON.stringify(copy);
-    await sql`
-      insert into site_copy (id, body, updated_at)
-      values (1, ${body}::jsonb, now())
-      on conflict (id) do update set body = excluded.body, updated_at = now()
-    `;
+    const { saveCopyFile } = await import("@/lib/save-copy-file.server");
+    await saveCopyFile(copy);
+    try {
+      const { getSql } = await import("@/lib/db");
+      const sql = await getSql();
+      const body = JSON.stringify(copy);
+      await sql`
+        insert into site_copy (id, body, updated_at)
+        values (1, ${body}::jsonb, now())
+        on conflict (id) do update set body = excluded.body, updated_at = now()
+      `;
+    } catch {
+      // The file is the published copy. A database is optional.
+    }
     return { ok: true as const };
   });
 
@@ -89,8 +97,12 @@ export const clearPublishedCopy = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     if (data.password !== EDIT_PASSWORD) throw new Error("Wrong password");
-    const { getSql } = await import("@/lib/db");
-    const sql = await getSql();
-    await sql`delete from site_copy where id = 1`;
+    try {
+      const { getSql } = await import("@/lib/db");
+      const sql = await getSql();
+      await sql`delete from site_copy where id = 1`;
+    } catch {
+      // The saved file is what the site reads. A database is optional.
+    }
     return { ok: true as const };
   });

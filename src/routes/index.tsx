@@ -7,17 +7,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { films, HANDLE, INSTAGRAM, offers, projects } from "@/lib/films";
 import { useSiteCopy } from "@/lib/copy";
-import { fetchPublishedCopy } from "@/lib/published-copy";
 
 export const Route = createFileRoute("/")({
-  loader: () => fetchPublishedCopy(),
   component: Home,
 });
 
 function Home() {
-  const published = Route.useLoaderData();
-  const local = useSiteCopy();
-  const copy = published ?? local;
+  const copy = useSiteCopy();
   const opening = films[0];
   const [muted, setMuted] = useState(true);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -74,8 +70,8 @@ function Home() {
             <div className="hero-title-wrap">
               {opening.kicker ? <p className="kicker">{opening.kicker}</p> : null}
               <h1 className="display hero-title">
-                <span>Your business. Your story.</span>
-                <span>Beautifully captured.</span>
+                <span>{copy.heroLine1}</span>
+                <span>{copy.heroLine2}</span>
               </h1>
               {opening.line ? <p className="lead mt-4 text-sand/90">{opening.line}</p> : null}
             </div>
@@ -213,7 +209,11 @@ function Home() {
         <section className="section pt-0">
           <div className="mx-auto max-w-3xl border border-line px-6 py-16 text-center sm:px-12">
             <p className="kicker">{copy.closeKicker}</p>
-            <h2 className="mt-6 text-[clamp(2rem,5vw,3.4rem)] leading-tight">{copy.closeLine}</h2>
+            <div className="mx-auto mt-6 max-w-xl space-y-4 text-base leading-relaxed text-kelp sm:text-lg">
+              {copy.closeLine.split(/\n\s*\n/).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
             <p className="mt-4 text-mist">{HANDLE}</p>
             <a href="/enquire" className="mt-8 inline-flex min-h-11 items-center bg-ink px-5 font-mono text-xs tracking-widest text-sand uppercase">
               Enquire

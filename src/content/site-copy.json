@@ -1,0 +1,101 @@
+{
+  "heroLine1": "Your business. Your story.  ",
+  "heroLine2": " Beautifully captured.",
+  "introTitle": "Content creation & social media management for businesses, places and everything in between.",
+  "introBody": "I create natural, considered content that showcases what makes your business unique. Whether you’re looking for a one-off content session or ongoing social media support, everything is tailored to your business, helping you build a consistent online presence and connect with your audience.",
+  "servicesNote": "Reels, photography, social management and direction. Built to be posted.",
+  "projectsNote": "The Blue Ball Inn, Boringdon, and a salon on the chair.",
+  "filmsNote": "Play one in the frame above. Three shapes of the work.",
+  "closeKicker": "Your business is doing well. So why should you bother with social media?",
+  "closeLine": "Even John Lewis, they aren’t exactly struggling to get people through the doors, are they? The point is, good businesses don’t stop showing people what makes them special just because they’re already doing well.\n\nSocial media is about so much more than posting a picture. It’s about giving people a feel for your business before they even step inside.\n\nShow them the people they’ll meet, the skills behind the service, the team that makes it happen, the surroundings, the atmosphere and all the little details that make your business what it is.\n\nBecause people aren’t just choosing a product or a service. They’re choosing an experience, and they want to know what to expect.",
+  "films": [
+    {
+      "id": "places",
+      "title": "Places",
+      "kicker": "",
+      "line": "",
+      "tags": "Reel · Place"
+    },
+    {
+      "id": "businesses",
+      "title": "Businesses",
+      "kicker": "",
+      "line": "The sign, the fire, and tea by the window.",
+      "tags": "Stills · Business"
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "kicker": "The gathering",
+      "line": "The hour before guests arrive. Lights, tables, and a film people will send on.",
+      "tags": "Event · Social"
+    }
+  ],
+  "features": [
+    {
+      "n": "01",
+      "title": "One-off content session £125 - £150",
+      "body": "Up to 2 hours on location\n5–10 high-quality, professionally edited short-form videos. Content tailored to your business, brand and creative vision. Reels edited and ready to post across your social media. The aim is to create a bank of engaging content that you can spread across your social media over the coming weeks and months."
+    },
+    {
+      "n": "02",
+      "title": "Content Training £175",
+      "body": "You don’t always need someone else to create every post. Sometimes, you just need to know what to capture, how to capture it and what to do with it.\n\nI can work with your team, apprentices or whoever looks after your social media, showing them how to create engaging content using their phone and the environment around them"
+    },
+    {
+      "n": "03",
+      "title": "Monthly plan",
+      "body": "Placeholder. What goes out, and what stays off the grid."
+    },
+    {
+      "n": "04",
+      "title": "On the ground",
+      "body": "Placeholder. Coverage for a place, a business, or an event."
+    }
+  ],
+  "offers": [
+    {
+      "title": "Reels",
+      "body": "Short films made to be posted, not stored."
+    },
+    {
+      "title": "Management",
+      "body": "Calendar, captions, and replies after the shoot day."
+    },
+    {
+      "title": "Direction",
+      "body": "What to say, and what the feed should stop doing."
+    }
+  ],
+  "projects": [
+    {
+      "name": "The Blue Ball Inn",
+      "tags": "Reel · Inn"
+    },
+    {
+      "name": "Boringdon",
+      "tags": "Reel · Hotel"
+    },
+    {
+      "name": "Love is in the hair",
+      "tags": "Reel · Salon"
+    }
+  ],
+  "stories": [
+    {
+      "quote": "They filmed the room the way regulars already see it. We stopped rewriting the caption.",
+      "name": "Mara Ellison",
+      "role": "Harbour Room"
+    },
+    {
+      "quote": "The monthly posts started to sound like us. I didn't have to explain the place again.",
+      "name": "Tom Beddoe",
+      "role": "Kiln & Co."
+    },
+    {
+      "quote": "The evening was covered without a crew standing in the doorway. Guests just sent the film on.",
+      "name": "Helen Crowe",
+      "role": "Orchard Supper"
+    }
+  ]
+}

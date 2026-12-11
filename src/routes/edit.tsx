@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { EditLock } from "@/components/edit-lock";
 import { defaultCopy, loadCopy, resetCopy, saveCopy, type SiteCopy } from "@/lib/copy";
 import { EDIT_PASSWORD, editUnlocked } from "@/lib/edit-gate";
-import { clearPublishedCopy, fetchPublishedCopy, publishSiteCopy } from "@/lib/published-copy";
+import { clearPublishedCopy, publishSiteCopy } from "@/lib/published-copy";
 
 export const Route = createFileRoute("/edit")({ component: EditCopy });
 
@@ -17,9 +17,7 @@ function EditCopy() {
 
   useEffect(() => {
     setOpen(editUnlocked());
-    void fetchPublishedCopy()
-      .then((published) => setDraft(published ?? loadCopy()))
-      .catch(() => setDraft(loadCopy()));
+    setDraft(loadCopy());
   }, []);
 
   if (!open) {
@@ -67,8 +65,14 @@ function EditCopy() {
         <div>
           <p className="kicker justify-start">Edit text</p>
           <h1 className="mt-4 text-4xl leading-none sm:text-5xl">Change the words on the site.</h1>
-          <p className="mt-4 text-mist">Publishes on the site. Pictures and films stay as they are.</p>
+          <p className="mt-4 text-mist">Saves the words into the site. Pictures and films stay as they are.</p>
         </div>
+
+        <fieldset className="grid gap-4">
+          <legend className="font-mono text-xs tracking-widest uppercase">Opening</legend>
+          <Field label="First line" value={draft.heroLine1} onChange={(heroLine1) => setDraft({ ...draft, heroLine1 })} />
+          <Field label="Second line" value={draft.heroLine2} onChange={(heroLine2) => setDraft({ ...draft, heroLine2 })} />
+        </fieldset>
 
         <fieldset className="grid gap-4">
           <legend className="font-mono text-xs tracking-widest uppercase">Intro</legend>
@@ -136,7 +140,7 @@ function EditCopy() {
         </div>
         {saved ? (
           <p role="status" className="text-sm">
-            Published. The site is using these words.
+            Published. These words are saved on the site.
           </p>
         ) : null}
         {error ? (

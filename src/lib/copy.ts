@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { features, films, offers, projects, stories } from "@/lib/films";
+import siteCopy from "@/content/site-copy.json";
 
 export type SiteCopy = {
+  heroLine1: string;
+  heroLine2: string;
   introTitle: string;
   introBody: string;
   servicesNote: string;
@@ -16,23 +18,9 @@ export type SiteCopy = {
   stories: { quote: string; name: string; role: string }[];
 };
 
-const KEY = "media-studio-copy";
+export const defaultCopy = siteCopy as SiteCopy;
 
-export const defaultCopy: SiteCopy = {
-  introTitle: "Social content for businesses, places and events.",
-  introBody:
-    "The Media Studio is a North Devon content studio. We make the reels, the stills, and the plan that keeps a feed sounding like the business — not like everyone else.",
-  servicesNote: "Reels, photography, social management and direction. Built to be posted.",
-  projectsNote: "The Blue Ball Inn, Boringdon, and a salon on the chair.",
-  filmsNote: "Play one in the frame above. Three shapes of the work.",
-  closeKicker: "North Devon",
-  closeLine: "Beautiful places tell their own story.",
-  films: films.map(({ id, title, kicker, line, tags }) => ({ id, title, kicker, line, tags })),
-  features: features.map(({ n, title, body }) => ({ n, title, body })),
-  offers: offers.map(({ title, body }) => ({ title, body })),
-  projects: projects.map(({ name, tags }) => ({ name, tags })),
-  stories: stories.map(({ quote, name, role }) => ({ quote, name, role })),
-};
+const KEY = "media-studio-copy";
 
 export function loadCopy(): SiteCopy {
   if (typeof window === "undefined") return defaultCopy;
@@ -60,14 +48,11 @@ export function loadCopy(): SiteCopy {
       }),
       projects: defaultCopy.projects.map((item, index) => {
         const savedItem = saved.projects?.[index];
-        if (
-          !savedItem ||
-          /placeholder|^project (one|two|three|four)$/i.test(savedItem.name) ||
-          /^(Harbour Room|Kiln & Co\.|Orchard Supper|North Lane Rooms)$/.test(savedItem.name)
-        ) {
-          return item;
-        }
-        return { ...item, ...savedItem };
+        if (!savedItem || typeof savedItem.name !== "string" || !savedItem.name.trim()) return item;
+        return {
+          name: savedItem.name,
+          tags: typeof savedItem.tags === "string" ? savedItem.tags : item.tags,
+        };
       }),
       stories: defaultCopy.stories.map((item, index) => {
         const savedItem = saved.stories?.[index];
@@ -83,6 +68,8 @@ export function loadCopy(): SiteCopy {
 function pickStrings(saved: Partial<SiteCopy>): Partial<SiteCopy> {
   const next: Partial<SiteCopy> = {};
   const keys = [
+    "heroLine1",
+    "heroLine2",
     "introTitle",
     "introBody",
     "servicesNote",
