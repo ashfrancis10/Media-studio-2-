@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EditRouteImport } from './routes/edit'
 import { Route as EnquireRouteImport } from './routes/enquire'
-import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ReelsRouteImport } from './routes/reels'
 
 const IndexRoute = IndexRouteImport.update({
@@ -30,11 +29,6 @@ const EnquireRoute = EnquireRouteImport.update({
   path: '/enquire',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ReelsRoute = ReelsRouteImport.update({
   id: '/reels',
   path: '/reels',
@@ -45,14 +39,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/edit': typeof EditRoute
   '/enquire': typeof EnquireRoute
-  '/pricing': typeof PricingRoute
   '/reels': typeof ReelsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/edit': typeof EditRoute
   '/enquire': typeof EnquireRoute
-  '/pricing': typeof PricingRoute
   '/reels': typeof ReelsRoute
 }
 export interface FileRoutesById {
@@ -60,22 +52,20 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/edit': typeof EditRoute
   '/enquire': typeof EnquireRoute
-  '/pricing': typeof PricingRoute
   '/reels': typeof ReelsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/edit' | '/enquire' | '/pricing' | '/reels'
+  fullPaths: '/' | '/edit' | '/enquire' | '/reels'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/edit' | '/enquire' | '/pricing' | '/reels'
-  id: '__root__' | '/' | '/edit' | '/enquire' | '/pricing' | '/reels'
+  to: '/' | '/edit' | '/enquire' | '/reels'
+  id: '__root__' | '/' | '/edit' | '/enquire' | '/reels'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EditRoute: typeof EditRoute
   EnquireRoute: typeof EnquireRoute
-  PricingRoute: typeof PricingRoute
   ReelsRoute: typeof ReelsRoute
 }
 
@@ -102,13 +92,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnquireRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/reels': {
       id: '/reels'
       path: '/reels'
@@ -123,7 +106,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EditRoute: EditRoute,
   EnquireRoute: EnquireRoute,
-  PricingRoute: PricingRoute,
   ReelsRoute: ReelsRoute,
 }
 export const routeTree = rootRouteImport

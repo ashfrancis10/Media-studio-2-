@@ -5,7 +5,6 @@ const links = [
   { href: "/", label: "Home", home: true },
   { href: "/#projects", label: "Projects" },
   { href: "/reels", label: "Reels" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/enquire", label: "Enquire" },
   { href: INSTAGRAM, label: "Instagram", external: true },
 ];
