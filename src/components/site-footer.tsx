@@ -47,7 +47,7 @@ export function SiteFooter({ cinematic = false }: { cinematic?: boolean }) {
 
   return (
     <footer className="wordmark-footer">
-      <img src="/films/events.jpg" alt="" />
+      <img src="/footer.jpg?v=1" alt="" />
       <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/20 to-transparent" />
       <div className="relative z-10 flex w-full flex-col items-center pb-12">
         <p>The Media Studio</p>
