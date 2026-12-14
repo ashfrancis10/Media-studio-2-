@@ -89,7 +89,7 @@
   justify-content: center;
   background: var(--color-sand);
   color: var(--color-kelp);
-  animation: intro-leave 0.25s var(--ease-quart) 0.2s forwards;
+  animation: intro-leave 0.4s var(--ease-quart) 1.05s forwards;
 }
 
 .intro.done {
@@ -139,11 +139,14 @@
   width: 3.1rem;
   height: 1.9rem;
   transform-style: preserve-3d;
-  animation: cam-play 0.4s cubic-bezier(0.455, 0.03, 0.515, 0.955) forwards;
+  animation: cam-play 1.05s cubic-bezier(0.455, 0.03, 0.515, 0.955) forwards;
 }
 
 @keyframes cam-play {
   0% {
+    transform: rotateX(-18deg) rotateY(24deg) scale(0.7);
+  }
+  20% {
     transform: rotateX(-18deg) rotateY(24deg) scale(0.7);
   }
   to {
