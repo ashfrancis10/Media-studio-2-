@@ -28,7 +28,7 @@ function About() {
           </a>
         </div>
         <figure className="md:col-span-5 md:col-start-8">
-          <img src="/tiles/direction.jpg?v=8" alt="Samantha filming on location" className="aspect-[4/5] w-full object-cover" />
+          <img src="/about.jpg?v=1" alt="Sammi walking with her dog" className="w-full object-cover" />
         </figure>
       </div>
       <SiteFooter />

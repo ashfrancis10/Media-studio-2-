@@ -6,6 +6,7 @@ import { EditLock } from "@/components/edit-lock";
 import { defaultCopy, loadCopy, resetCopy, saveCopy, type SiteCopy } from "@/lib/copy";
 import { EDIT_PASSWORD, editUnlocked } from "@/lib/edit-gate";
 import { clearPublishedCopy, fetchPublishedCopy, publishSiteCopy } from "@/lib/published-copy";
+import { listEnquiries, type Enquiry } from "@/lib/send-enquiry";
 
 export const Route = createFileRoute("/edit")({ component: EditCopy });
 
@@ -15,12 +16,16 @@ function EditCopy() {
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
+  const [notes, setNotes] = useState<Enquiry[]>([]);
 
   useEffect(() => {
     setOpen(editUnlocked());
     void fetchPublishedCopy()
       .then((published) => setDraft(published ?? loadCopy()))
       .catch(() => setDraft(loadCopy()));
+    void listEnquiries({ data: { password: EDIT_PASSWORD } })
+      .then(setNotes)
+      .catch(() => setNotes([]));
   }, []);
 
   if (!open) {
@@ -152,6 +157,24 @@ function EditCopy() {
             {error}
           </p>
         ) : null}
+        <section className="grid gap-4">
+          <h2 className="font-mono text-xs tracking-widest uppercase">Enquiries</h2>
+          {notes.length === 0 ? (
+            <p className="text-sm text-mist">No notes yet.</p>
+          ) : (
+            <ul className="grid gap-4">
+              {notes.map((note) => (
+                <li key={note.id} className="border border-line bg-foam px-4 py-4">
+                  <p className="text-xs text-mist">
+                    {note.kind} · {note.name}
+                  </p>
+                  <p className="mt-1 font-display text-2xl">{note.business}</p>
+                  <p className="mt-2 text-sm">{note.message}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </form>
       <SiteFooter />
     </main>

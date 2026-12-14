@@ -3,10 +3,10 @@ import { useState, type FormEvent } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { INSTAGRAM } from "@/lib/films";
+import { sendEnquiry } from "@/lib/send-enquiry";
 
 export const Route = createFileRoute("/enquire")({ component: Enquire });
 
-const STUDIO_EMAIL = "samantha.jane.paine@gmail.com";
 const kinds = ["Content session", "Content training", "Social management", "An event or an occasion"];
 
 function Enquire() {
@@ -19,27 +19,15 @@ function Enquire() {
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setStatus("sending");
-    const details = {
-      name: name.trim(),
-      business: business.trim(),
-      kind,
-      message: message.trim(),
-    };
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${STUDIO_EMAIL}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: details.name,
-          business: details.business,
-          need: details.kind,
-          message: details.message,
-          _subject: `Enquiry from ${details.name} — ${details.business}`,
-          _template: "table",
-          _captcha: "false",
-        }),
+      await sendEnquiry({
+        data: {
+          name: name.trim(),
+          business: business.trim(),
+          kind,
+          message: message.trim(),
+        },
       });
-      if (!response.ok) throw new Error("Could not send");
       setStatus("sent");
       setName("");
       setBusiness("");
