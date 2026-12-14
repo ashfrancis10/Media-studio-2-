@@ -11,6 +11,9 @@ import { fetchPublishedCopy } from "@/lib/published-copy";
 
 export const Route = createFileRoute("/")({
   loader: () => fetchPublishedCopy(),
+  head: () => ({
+    links: [{ rel: "preload", href: films[0].src, as: "video" }],
+  }),
   component: Home,
 });
 
@@ -37,9 +40,22 @@ function Home() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-    video.muted = muted;
-    if (!reduceMotion) void video.play().catch(() => {});
+    if (!video || reduceMotion) return;
+    const start = () => {
+      video.muted = muted;
+      const attempt = video.play();
+      if (!attempt) return;
+      void attempt.catch(() => {
+        if (!video.muted) {
+          video.muted = true;
+          setMuted(true);
+        }
+        void video.play().catch(() => {});
+      });
+    };
+    start();
+    video.addEventListener("canplay", start);
+    return () => video.removeEventListener("canplay", start);
   }, [opening.src, muted, reduceMotion]);
 
   useEffect(() => {
@@ -65,7 +81,7 @@ function Home() {
               playsInline
               autoPlay={!reduceMotion}
               controls={reduceMotion}
-              preload="metadata"
+              preload="auto"
             />
             <div className="hero-shade" />
             <StudioLogo className="film-logo film-logo-tr" />

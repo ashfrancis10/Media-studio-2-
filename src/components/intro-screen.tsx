@@ -5,7 +5,7 @@ export function IntroScreen() {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = setTimeout(() => setDone(true), reduce ? 0 : 1450);
+    const timer = setTimeout(() => setDone(true), reduce ? 0 : 450);
     return () => clearTimeout(timer);
   }, []);
 
