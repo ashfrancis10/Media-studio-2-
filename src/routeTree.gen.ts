@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as EditRouteImport } from './routes/edit'
 import { Route as EnquireRouteImport } from './routes/enquire'
 import { Route as ReelsRouteImport } from './routes/reels'
@@ -17,6 +18,11 @@ import { Route as ReelsRouteImport } from './routes/reels'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EditRoute = EditRouteImport.update({
@@ -37,12 +43,14 @@ const ReelsRoute = ReelsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/edit': typeof EditRoute
   '/enquire': typeof EnquireRoute
   '/reels': typeof ReelsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/edit': typeof EditRoute
   '/enquire': typeof EnquireRoute
   '/reels': typeof ReelsRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/edit': typeof EditRoute
   '/enquire': typeof EnquireRoute
   '/reels': typeof ReelsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/edit' | '/enquire' | '/reels'
+  fullPaths: '/' | '/about' | '/edit' | '/enquire' | '/reels'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/edit' | '/enquire' | '/reels'
-  id: '__root__' | '/' | '/edit' | '/enquire' | '/reels'
+  to: '/' | '/about' | '/edit' | '/enquire' | '/reels'
+  id: '__root__' | '/' | '/about' | '/edit' | '/enquire' | '/reels'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   EditRoute: typeof EditRoute
   EnquireRoute: typeof EnquireRoute
   ReelsRoute: typeof ReelsRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/edit': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   EditRoute: EditRoute,
   EnquireRoute: EnquireRoute,
   ReelsRoute: ReelsRoute,

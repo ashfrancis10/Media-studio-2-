@@ -3,9 +3,7 @@ import { INSTAGRAM } from "@/lib/films";
 
 const links = [
   { href: "/", label: "Home", home: true },
-  { href: "/#projects", label: "Projects" },
-  { href: "/reels", label: "Reels" },
-  { href: "/enquire", label: "Enquire" },
+  { href: "/about", label: "About me" },
   { href: INSTAGRAM, label: "Instagram", external: true },
 ];
 

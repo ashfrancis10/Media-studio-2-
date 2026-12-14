@@ -7,7 +7,7 @@ import { INSTAGRAM } from "@/lib/films";
 export const Route = createFileRoute("/enquire")({ component: Enquire });
 
 const STUDIO_EMAIL = "samantha.jane.paine@gmail.com";
-const kinds = ["Reels", "Social management", "Stills", "A place or event"];
+const kinds = ["Content session", "Content training", "Social management", "An event or an occasion"];
 
 function Enquire() {
   const [name, setName] = useState("");
@@ -55,7 +55,7 @@ function Enquire() {
       <div className="mx-auto grid max-w-6xl gap-14 px-5 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="kicker justify-start">Enquire</p>
-          <h1 className="mt-4 text-[clamp(2.4rem,6vw,4.2rem)] leading-none">What should we post, or film?</h1>
+          <h1 className="mt-4 text-[clamp(2.4rem,6vw,4.2rem)] leading-none">Let's bring your brand and vision to life</h1>
           <p className="mt-5 text-kelp">Send a note and it goes straight to the studio.</p>
           <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm">
             Or message on Instagram
@@ -64,7 +64,7 @@ function Enquire() {
         <form onSubmit={onSubmit} className="md:col-span-7">
           <div className="grid gap-5">
             <label className="grid gap-2 text-sm">
-              Name
+              Your name
               <input
                 required
                 value={name}
@@ -83,7 +83,7 @@ function Enquire() {
               />
             </label>
             <fieldset className="grid gap-2">
-              <legend className="text-sm">What do you need?</legend>
+              <legend className="text-sm">What do you need help with?</legend>
               <div className="grid gap-2 sm:grid-cols-2">
                 {kinds.map((option) => (
                   <label
