@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
-import { INSTAGRAM } from "@/lib/films";
 
 const links = [
   { href: "/", label: "Home", home: true },
   { href: "/about", label: "About me" },
   { href: "/reviews", label: "Reviews" },
-  { href: INSTAGRAM, label: "Instagram", external: true },
 ];
 
 export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
@@ -33,35 +31,22 @@ export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
       {open ? (
         <nav className={onLight ? "menu-panel on-light" : "menu-panel"} aria-label="Menu">
           <p className="kicker mb-4 justify-start opacity-70">Menu</p>
-          {links.map((link) =>
-            link.external ? (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="menu-link"
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </a>
-            ) : (
-              <a
-                key={link.label}
-                href={link.href}
-                className="menu-link"
-                onClick={(event) => {
-                  setOpen(false);
-                  if (!("home" in link) || !link.home || window.location.pathname !== "/") return;
-                  event.preventDefault();
-                  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-                }}
-              >
-                {link.label}
-              </a>
-            ),
-          )}
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="menu-link"
+              onClick={(event) => {
+                setOpen(false);
+                if (!("home" in link) || !link.home || window.location.pathname !== "/") return;
+                event.preventDefault();
+                const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+              }}
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
       ) : null}
       <header className={onLight ? "menu-bar on-light" : "menu-bar"}>

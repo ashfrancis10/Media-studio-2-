@@ -100,7 +100,7 @@ function Home() {
                 Send me a message
               </a>
               <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center px-2 font-mono text-xs tracking-widest uppercase">
-                {HANDLE}
+                Instagram
               </a>
               <button
                 type="button"
@@ -258,11 +258,20 @@ function Home() {
 
         <section className="section pt-0">
           <div className="mx-auto max-w-3xl border border-line px-6 py-16 text-center sm:px-12">
-            <p className="kicker">{copy.closeKicker}</p>
-            <div className="mx-auto mt-6 max-w-xl space-y-4 text-base leading-relaxed text-kelp sm:text-lg">
-              {copy.closeLine.split(/\n\s*\n/).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+            <h2 className="font-display text-[clamp(2.1rem,5vw,3.5rem)] leading-none">
+              {/Think John Lewis|Even John Lewis|So why should you bother/.test(copy.closeLine)
+                ? defaultCopy.closeKicker
+                : copy.closeKicker}
+            </h2>
+            <div className="mx-auto mt-8 max-w-xl space-y-4 text-sm leading-relaxed text-mist">
+              {(/Think John Lewis|Even John Lewis|So why should you bother/.test(copy.closeLine)
+                ? defaultCopy.closeLine
+                : copy.closeLine
+              )
+                .split(/\n\s*\n/)
+                .map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
             </div>
             <p className="mt-4 text-mist">{HANDLE}</p>
             <a href="/enquire" className="mt-8 inline-flex min-h-11 items-center bg-ink px-5 font-mono text-xs tracking-widest text-sand uppercase">
