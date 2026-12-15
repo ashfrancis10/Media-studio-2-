@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as EditRouteImport } from './routes/edit'
 import { Route as EnquireRouteImport } from './routes/enquire'
 import { Route as ReelsRouteImport } from './routes/reels'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const ReelsRoute = ReelsRouteImport.update({
   path: '/reels',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/edit': typeof EditRoute
   '/enquire': typeof EnquireRoute
   '/reels': typeof ReelsRoute
+  '/reviews': typeof ReviewsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/edit': typeof EditRoute
   '/enquire': typeof EnquireRoute
   '/reels': typeof ReelsRoute
+  '/reviews': typeof ReviewsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,14 @@ export interface FileRoutesById {
   '/edit': typeof EditRoute
   '/enquire': typeof EnquireRoute
   '/reels': typeof ReelsRoute
+  '/reviews': typeof ReviewsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/edit' | '/enquire' | '/reels'
+  fullPaths: '/' | '/about' | '/edit' | '/enquire' | '/reels' | '/reviews'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/edit' | '/enquire' | '/reels'
-  id: '__root__' | '/' | '/about' | '/edit' | '/enquire' | '/reels'
+  to: '/' | '/about' | '/edit' | '/enquire' | '/reels' | '/reviews'
+  id: '__root__' | '/' | '/about' | '/edit' | '/enquire' | '/reels' | '/reviews'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +86,7 @@ export interface RootRouteChildren {
   EditRoute: typeof EditRoute
   EnquireRoute: typeof EnquireRoute
   ReelsRoute: typeof ReelsRoute
+  ReviewsRoute: typeof ReviewsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReelsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +142,7 @@ const rootRouteChildren: RootRouteChildren = {
   EditRoute: EditRoute,
   EnquireRoute: EnquireRoute,
   ReelsRoute: ReelsRoute,
+  ReviewsRoute: ReviewsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

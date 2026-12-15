@@ -41,12 +41,22 @@ export function normalizeCopy(input: unknown): SiteCopy {
       name: text(saved.projects?.[index]?.name, item.name),
       tags: text(saved.projects?.[index]?.tags, item.tags),
     })),
-    stories: defaultCopy.stories.map((item, index) => ({
-      quote: text(saved.stories?.[index]?.quote, item.quote),
-      name: text(saved.stories?.[index]?.name, item.name),
-      role: text(saved.stories?.[index]?.role, item.role),
-    })),
+    stories: cleanStories(saved.stories),
   };
+}
+
+function cleanStories(stories: SiteCopy["stories"] | undefined) {
+  const placeholders = new Set(["Mara Ellison", "Tom Beddoe", "Helen Crowe"]);
+  const source = Array.isArray(stories) ? stories : defaultCopy.stories;
+  return source
+    .filter((item) => item && typeof item.quote === "string" && item.quote.trim())
+    .filter((item) => !placeholders.has(item.name.trim()))
+    .slice(0, 30)
+    .map((item) => ({
+      quote: item.quote.trim().slice(0, 2000),
+      name: typeof item.name === "string" ? item.name.trim().slice(0, 120) : "",
+      role: typeof item.role === "string" ? item.role.trim().slice(0, 120) : "",
+    }));
 }
 
 export const fetchPublishedCopy = createServerFn({ method: "GET" }).handler(async () => {

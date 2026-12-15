@@ -131,6 +131,50 @@ function EditCopy() {
         </fieldset>
 
         <fieldset className="grid gap-4">
+          <legend className="font-mono text-xs tracking-widest uppercase">Reviews</legend>
+          {draft.stories.map((story, index) => (
+            <div key={index} className="grid gap-3 border-t border-line pt-4">
+              <Field
+                label="Feedback"
+                value={story.quote}
+                rows={3}
+                onChange={(quote) => patchList(setDraft, "stories", index, { quote })}
+              />
+              <Field label="Name" value={story.name} onChange={(name) => patchList(setDraft, "stories", index, { name })} />
+              <Field
+                label="Business"
+                value={story.role}
+                onChange={(role) => patchList(setDraft, "stories", index, { role })}
+              />
+              <button
+                type="button"
+                className="justify-self-start text-sm"
+                onClick={() =>
+                  setDraft((current) => ({
+                    ...current,
+                    stories: current.stories.filter((_, itemIndex) => itemIndex !== index),
+                  }))
+                }
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="justify-self-start border border-line px-4 py-2 text-sm"
+            onClick={() =>
+              setDraft((current) => ({
+                ...current,
+                stories: [...current.stories, { quote: "", name: "", role: "" }],
+              }))
+            }
+          >
+            Add a review
+          </button>
+        </fieldset>
+
+        <fieldset className="grid gap-4">
           <legend className="font-mono text-xs tracking-widest uppercase">Close</legend>
           <Field label="Kicker" value={draft.closeKicker} onChange={(closeKicker) => setDraft({ ...draft, closeKicker })} />
           <Field label="Line" value={draft.closeLine} rows={2} onChange={(closeLine) => setDraft({ ...draft, closeLine })} />

@@ -14,13 +14,22 @@ function About() {
           <h1 className="mt-4 text-[clamp(2.4rem,6vw,4.2rem)] leading-none">I'm Sammi.</h1>
           <div className="mt-6 grid gap-4 text-kelp">
             <p>
-              I run The Media Studio in North Devon. I make natural, considered content for businesses, places
-              and events — the kind of film and photography that shows the people, the setting and the details
-              that make a place what it is.
+              With several years experience in social media, I’ve developed a real passion for visual
+              storytelling and finding creative ways to bring businesses to life online.
             </p>
             <p>
-              A content session, training for your team, or ongoing help with what to post. Everything is shaped
-              around your brand, so the feed feels like you before someone even walks through the door.
+              I love capturing the details that make a business unique, from the people and personality behind
+              the brand to the products, services and little moments that tell its story.
+            </p>
+            <p>
+              My approach is natural, considered and tailored to each business. I believe good content should do
+              more than simply fill a feed. It should give people a feel for your business, help you connect
+              with your audience and make them want to know more.
+            </p>
+            <p>
+              Whether I’m creating content, sharing ideas or helping a team build confidence in capturing their
+              own, my aim is always the same: to make showing up online feel a little easier and a lot more
+              creative.
             </p>
           </div>
           <a href="/enquire" className="mt-8 inline-flex min-h-11 items-center bg-ink px-5 font-mono text-xs tracking-widest text-sand uppercase">

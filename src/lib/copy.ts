@@ -54,11 +54,16 @@ export function loadCopy(): SiteCopy {
           tags: typeof savedItem.tags === "string" ? savedItem.tags : item.tags,
         };
       }),
-      stories: defaultCopy.stories.map((item, index) => {
-        const savedItem = saved.stories?.[index];
-        if (!savedItem || /placeholder/i.test(`${savedItem.quote} ${savedItem.name} ${savedItem.role}`)) return item;
-        return { ...item, ...savedItem };
-      }),
+      stories: Array.isArray(saved.stories)
+        ? saved.stories
+            .filter((item) => item && typeof item.quote === "string" && typeof item.name === "string")
+            .slice(0, 30)
+            .map((item) => ({
+              quote: item.quote,
+              name: item.name,
+              role: typeof item.role === "string" ? item.role : "",
+            }))
+        : defaultCopy.stories,
     };
   } catch {
     return defaultCopy;

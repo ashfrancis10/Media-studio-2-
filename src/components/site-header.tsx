@@ -4,6 +4,7 @@ import { INSTAGRAM } from "@/lib/films";
 const links = [
   { href: "/", label: "Home", home: true },
   { href: "/about", label: "About me" },
+  { href: "/reviews", label: "Reviews" },
   { href: INSTAGRAM, label: "Instagram", external: true },
 ];
 
