@@ -115,6 +115,28 @@
   gap: 1.35rem;
 }
 
+.intro-spin {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: -0.35rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: intro-spin 0.7s linear infinite;
+}
+
+@keyframes intro-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-spin {
+    animation: none;
+  }
+}
+
 .intro-name {
   margin: 0;
   font-family: var(--font-display);
@@ -125,165 +147,80 @@
   color: var(--color-kelp);
 }
 
-.intro-cam-wrap {
+.intro-phone-wrap {
   display: flex;
-  width: 5rem;
-  height: 3.5rem;
+  width: 4.5rem;
+  height: 6.2rem;
   align-items: center;
   justify-content: center;
-  perspective: 1400px;
+  perspective: 900px;
 }
 
-.intro-cam {
-  position: relative;
-  width: 3.1rem;
-  height: 1.9rem;
+.intro-phone {
+  width: 2.15rem;
+  height: 4.45rem;
+  padding: 0.14rem;
+  border-radius: 0.48rem;
+  background: currentColor;
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 70%, black);
   transform-style: preserve-3d;
-  animation: cam-play 1.05s cubic-bezier(0.455, 0.03, 0.515, 0.955) forwards;
+  animation: phone-play 1.05s cubic-bezier(0.455, 0.03, 0.515, 0.955) forwards;
 }
 
-@keyframes cam-play {
-  0% {
-    transform: rotateX(-18deg) rotateY(24deg) scale(0.7);
-  }
-  20% {
-    transform: rotateX(-18deg) rotateY(24deg) scale(0.7);
-  }
-  to {
-    transform: rotateX(-18deg) rotateY(-260deg) scale(0.7);
-  }
+.phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.36rem;
+  background: #f4f1ea;
 }
 
-.cam-body {
+.phone-island {
+  position: absolute;
+  top: 0.28rem;
+  left: 50%;
+  z-index: 1;
+  width: 0.72rem;
+  height: 0.18rem;
+  margin-left: -0.36rem;
+  border-radius: 999px;
+  background: #111418;
+}
+
+.phone-flash {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
+  background: #fff;
+  opacity: 0;
+  animation: phone-flash 1.05s linear forwards;
 }
 
-.cam-face {
-  position: absolute;
-  background: currentColor;
-  backface-visibility: hidden;
+@keyframes phone-play {
+  0%,
+  18% {
+    transform: rotateY(22deg) rotateX(8deg) scale(0.86);
+  }
+  to {
+    transform: rotateY(-8deg) rotateX(2deg) scale(1);
+  }
 }
 
-.cam-front,
-.cam-back {
-  top: 50%;
-  left: 50%;
-  width: 3.1rem;
-  height: 1.9rem;
-  margin-top: -0.95rem;
-  margin-left: -1.55rem;
-}
-
-.cam-front {
-  transform: translateZ(0.55rem);
-}
-
-.cam-back {
-  transform: rotateY(180deg) translateZ(0.55rem);
-}
-
-.cam-left,
-.cam-right {
-  top: 50%;
-  left: 50%;
-  width: 1.1rem;
-  height: 1.9rem;
-  margin-top: -0.95rem;
-  margin-left: -0.55rem;
-}
-
-.cam-right {
-  transform: rotateY(90deg) translateZ(1.55rem);
-}
-
-.cam-left {
-  transform: rotateY(-90deg) translateZ(1.55rem);
-}
-
-.cam-top,
-.cam-bottom {
-  top: 50%;
-  left: 50%;
-  width: 3.1rem;
-  height: 1.1rem;
-  margin-top: -0.55rem;
-  margin-left: -1.55rem;
-}
-
-.cam-top {
-  transform: rotateX(90deg) translateZ(0.95rem);
-}
-
-.cam-bottom {
-  transform: rotateX(-90deg) translateZ(0.95rem);
-}
-
-.cam-lens {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.95rem;
-  height: 0.95rem;
-  margin-top: -0.475rem;
-  margin-left: -0.475rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 32%, #5c6064, #0b1012 60%);
-  box-shadow: 0 0 0 0.12rem color-mix(in srgb, currentColor 40%, black);
-  transform: translateZ(0.62rem);
-}
-
-.cam-flash,
-.cam-shutter {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-}
-
-.cam-flash {
-  width: 0.62rem;
-  height: 0.26rem;
-  margin-top: -0.13rem;
-  margin-left: -0.31rem;
-  background: currentColor;
-  transform: translate3d(-0.72rem, -1.08rem, 0.28rem);
-}
-
-.cam-flash:after {
-  content: "";
-  position: absolute;
-  inset: 0.05rem 0.07rem;
-  background: #f6f3ee;
-  animation: flash-pop 1.05s linear forwards;
-}
-
-.cam-shutter {
-  width: 0.24rem;
-  height: 0.24rem;
-  margin-top: -0.12rem;
-  margin-left: -0.12rem;
-  border-radius: 50%;
-  background: #0b1012;
-  box-shadow: inset 0 0 0 1px #ffffff40;
-  transform: translate3d(0.95rem, -1.02rem, 0.05rem) rotateX(90deg);
-}
-
-@keyframes flash-pop {
+@keyframes phone-flash {
   0%,
   46% {
-    background: #f6f3ee;
-    box-shadow: none;
+    opacity: 0;
   }
   52% {
-    background: #fff;
-    box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.9);
+    opacity: 1;
   }
   64%,
   100% {
-    background: #f6f3ee;
-    box-shadow: none;
+    opacity: 0;
   }
+}
+
+#questions summary::-webkit-details-marker {
+  display: none;
 }
 
 .menu-bar {

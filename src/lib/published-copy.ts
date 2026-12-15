@@ -42,7 +42,19 @@ export function normalizeCopy(input: unknown): SiteCopy {
       tags: text(saved.projects?.[index]?.tags, item.tags),
     })),
     stories: cleanStories(saved.stories),
+    faqs: cleanFaqs(saved.faqs),
   };
+}
+
+function cleanFaqs(faqs: SiteCopy["faqs"] | undefined) {
+  const source = Array.isArray(faqs) ? faqs : defaultCopy.faqs;
+  return source
+    .filter((item) => item && typeof item.q === "string" && item.q.trim() && typeof item.a === "string" && item.a.trim())
+    .slice(0, 12)
+    .map((item) => ({
+      q: item.q.trim().slice(0, 300),
+      a: item.a.trim().slice(0, 2000),
+    }));
 }
 
 function cleanStories(stories: SiteCopy["stories"] | undefined) {

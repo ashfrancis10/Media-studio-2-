@@ -16,6 +16,7 @@ export type SiteCopy = {
   offers: { title: string; body: string }[];
   projects: { name: string; tags: string }[];
   stories: { quote: string; name: string; role: string }[];
+  faqs: { q: string; a: string }[];
 };
 
 export const defaultCopy = siteCopy as SiteCopy;
@@ -64,6 +65,12 @@ export function loadCopy(): SiteCopy {
               role: typeof item.role === "string" ? item.role : "",
             }))
         : defaultCopy.stories,
+      faqs: Array.isArray(saved.faqs)
+        ? saved.faqs
+            .filter((item) => item && typeof item.q === "string" && typeof item.a === "string")
+            .slice(0, 12)
+            .map((item) => ({ q: item.q, a: item.a }))
+        : defaultCopy.faqs,
     };
   } catch {
     return defaultCopy;

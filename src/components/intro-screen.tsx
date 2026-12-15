@@ -12,21 +12,15 @@ export function IntroScreen() {
   return (
     <div className={done ? "intro done" : "intro"} aria-hidden={done}>
       <div className="intro-brand">
-        <div className="intro-cam-wrap" aria-hidden="true">
-          <div className="intro-cam">
-            <div className="cam-body">
-              <div className="cam-face cam-front" />
-              <div className="cam-face cam-back" />
-              <div className="cam-face cam-right" />
-              <div className="cam-face cam-left" />
-              <div className="cam-face cam-top" />
-              <div className="cam-face cam-bottom" />
+        <div className="intro-phone-wrap" aria-hidden="true">
+          <div className="intro-phone">
+            <div className="phone-screen">
+              <div className="phone-island" />
+              <div className="phone-flash" />
             </div>
-            <div className="cam-lens" />
-            <div className="cam-flash" />
-            <div className="cam-shutter" />
           </div>
         </div>
+        <div className="intro-spin" aria-hidden="true" />
         <p className="intro-name">The Media Studio</p>
       </div>
     </div>

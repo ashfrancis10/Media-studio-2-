@@ -175,6 +175,35 @@ function EditCopy() {
         </fieldset>
 
         <fieldset className="grid gap-4">
+          <legend className="font-mono text-xs tracking-widest uppercase">Questions</legend>
+          {draft.faqs.map((item, index) => (
+            <div key={index} className="grid gap-3 border-t border-line pt-4">
+              <Field label="Question" value={item.q} onChange={(q) => patchList(setDraft, "faqs", index, { q })} />
+              <Field label="Answer" value={item.a} rows={3} onChange={(a) => patchList(setDraft, "faqs", index, { a })} />
+              <button
+                type="button"
+                className="justify-self-start text-sm"
+                onClick={() =>
+                  setDraft((current) => ({
+                    ...current,
+                    faqs: current.faqs.filter((_, itemIndex) => itemIndex !== index),
+                  }))
+                }
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="justify-self-start border border-line px-4 py-2 text-sm"
+            onClick={() => setDraft((current) => ({ ...current, faqs: [...current.faqs, { q: "", a: "" }] }))}
+          >
+            Add a question
+          </button>
+        </fieldset>
+
+        <fieldset className="grid gap-4">
           <legend className="font-mono text-xs tracking-widest uppercase">Close</legend>
           <Field label="Kicker" value={draft.closeKicker} onChange={(closeKicker) => setDraft({ ...draft, closeKicker })} />
           <Field label="Line" value={draft.closeLine} rows={2} onChange={(closeLine) => setDraft({ ...draft, closeLine })} />
@@ -249,7 +278,7 @@ function Field({
   );
 }
 
-function patchList<K extends "features" | "offers" | "projects" | "films" | "stories">(
+function patchList<K extends "features" | "offers" | "projects" | "films" | "stories" | "faqs">(
   setDraft: (value: SiteCopy | ((current: SiteCopy) => SiteCopy)) => void,
   key: K,
   index: number,

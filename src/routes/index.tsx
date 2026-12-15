@@ -6,7 +6,7 @@ import { IntroScreen } from "@/components/intro-screen";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { films, HANDLE, INSTAGRAM, offers, projects } from "@/lib/films";
-import { useSiteCopy } from "@/lib/copy";
+import { defaultCopy, useSiteCopy } from "@/lib/copy";
 import { fetchPublishedCopy } from "@/lib/published-copy";
 
 export const Route = createFileRoute("/")({
@@ -225,6 +225,32 @@ function Home() {
                     </small>
                   </span>
                 </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="questions" className="section pt-0">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="kicker mb-8 justify-start">Frequently Asked Questions</h2>
+            <div className="border-t border-line">
+              {(copy.faqs.some((item) => item.q.includes("what content to create")) ? copy.faqs : defaultCopy.faqs).map((item) => (
+                <details key={item.q} className="group border-b border-line">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-left text-lg leading-snug">
+                    {item.q}
+                    <span className="font-mono text-sm text-mist group-open:hidden" aria-hidden="true">
+                      +
+                    </span>
+                    <span className="hidden font-mono text-sm text-mist group-open:inline" aria-hidden="true">
+                      –
+                    </span>
+                  </summary>
+                  <div className="max-w-2xl space-y-3 pb-5 text-sm leading-relaxed text-mist">
+                    {item.a.split(/\n\s*\n/).map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </details>
               ))}
             </div>
           </div>
