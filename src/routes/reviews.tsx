@@ -15,7 +15,8 @@ function Reviews() {
   const saved = (published ?? local).stories.filter(
     (story) => story.quote.trim() && !["Mara Ellison", "Tom Beddoe", "Helen Crowe"].includes(story.name.trim()),
   );
-  const reviews = saved.length > 0 ? saved : defaultCopy.stories.filter((story) => story.quote.trim());
+  const current = defaultCopy.stories.filter((story) => story.quote.trim());
+  const reviews = saved.some((story) => story.quote.includes("free guidance")) ? saved : current;
 
   return (
     <main className="min-h-svh bg-sand pt-24 pb-16 text-kelp">
