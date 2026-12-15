@@ -30,7 +30,7 @@ function Reviews() {
           <ul className="mt-10 grid gap-8">
             {reviews.map((review) => (
               <li key={`${review.name}-${review.quote}`} className="border-t border-line pt-8">
-                <blockquote className="font-display text-[clamp(1.5rem,3vw,2.1rem)] leading-snug">“{review.quote}”</blockquote>
+                <blockquote className="leading-relaxed">“{review.quote}”</blockquote>
                 {review.name || review.role ? (
                   <p className="mt-4 text-sm">
                     {review.name}
