@@ -75,11 +75,15 @@ export const sendEnquiry = createServerFn({ method: "POST" })
     return { name, business, kind, message };
   })
   .handler(async ({ data }) => {
-    const sql = await ensureTable();
-    await sql`
-      insert into enquiries (name, business, kind, message)
-      values (${data.name}, ${data.business}, ${data.kind}, ${data.message})
-    `;
+    try {
+      const sql = await ensureTable();
+      await sql`
+        insert into enquiries (name, business, kind, message)
+        values (${data.name}, ${data.business}, ${data.kind}, ${data.message})
+      `;
+    } catch {
+      // The note can still be emailed if the database is unavailable.
+    }
     void emailStudio(data);
     return { ok: true as const };
   });

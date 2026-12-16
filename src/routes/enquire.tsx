@@ -7,6 +7,7 @@ import { sendEnquiry } from "@/lib/send-enquiry";
 
 export const Route = createFileRoute("/enquire")({ component: Enquire });
 
+const STUDIO_EMAIL = "samantha.jane.paine@gmail.com";
 const kinds = ["Content session", "Content training", "Social management", "An event or an occasion"];
 
 function Enquire() {
@@ -14,26 +15,55 @@ function Enquire() {
   const [business, setBusiness] = useState("");
   const [kind, setKind] = useState(kinds[0]);
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "opened" | "error">("idle");
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setStatus("sending");
+    const details = {
+      name: name.trim(),
+      business: business.trim(),
+      kind,
+      message: message.trim(),
+    };
+    void sendEnquiry({ data: details }).catch(() => {});
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 5000);
     try {
-      await sendEnquiry({
-        data: {
-          name: name.trim(),
-          business: business.trim(),
-          kind,
-          message: message.trim(),
-        },
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(STUDIO_EMAIL)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          name: details.name,
+          email: STUDIO_EMAIL,
+          business: details.business,
+          need: details.kind,
+          message: details.message,
+          _subject: `Enquiry from ${details.name} - ${details.business}`,
+          _template: "table",
+          _captcha: "false",
+        }),
       });
+      const payload = (await response.json().catch(() => null)) as { success?: boolean | string } | null;
+      const sent = response.ok && (payload?.success === true || payload?.success === "true");
+      if (!sent) throw new Error("Could not send");
       setStatus("sent");
       setName("");
       setBusiness("");
       setMessage("");
     } catch {
-      setStatus("error");
+      const body = [
+        `Name: ${details.name}`,
+        `Business or place: ${details.business}`,
+        `Help with: ${details.kind}`,
+        "",
+        details.message,
+      ].join("\n");
+      window.location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(`Enquiry from ${details.name}`)}&body=${encodeURIComponent(body)}`;
+      setStatus("opened");
+    } finally {
+      window.clearTimeout(timer);
     }
   }
 
@@ -116,6 +146,11 @@ function Enquire() {
           {status === "sent" ? (
             <p className="mt-6 border border-line bg-foam px-4 py-4 text-sm" role="status">
               Sent.
+            </p>
+          ) : null}
+          {status === "opened" ? (
+            <p className="mt-6 border border-line bg-foam px-4 py-4 text-sm" role="status">
+              Your email app should open with the note ready. Press send there and it will reach the studio.
             </p>
           ) : null}
           {status === "error" ? (
